@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wurun Senior Campus - Student Launchpad</title>
+    <!-- FontAwesome Pro Icons Integration -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Wurun Senior Campus Official Color Palette Constants */
+            --wurun-navy: #0A1931;
+            --wurun-gold: #C5A880;
+            --wurun-blue: #15305B;
+            --button-bg: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-light: #64748B;
+            --warning-amber: #EA580C;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            /* Full Dark Blue Background as requested */
+            background: var(--wurun-navy);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 50px 20px;
+        }
+
+        /* Glassmorphic Main Layout Container */
+        .glass-container {
+            width: 100%;
+            max-width: 550px;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* Header Elements */
+        .school-logo-frame {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            margin: 0 auto 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+            overflow: hidden;
+            border: 3px solid var(--wurun-gold);
+        }
+
+        .school-logo-frame img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+        }
+
+        h1 {
+            color: var(--wurun-navy);
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -0.03em;
+        }
+
+        .tagline {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+
+        /* Dynamic Functional Sections */
+        .section-title {
+            text-align: left;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--wurun-blue);
+            letter-spacing: 0.08em;
+            margin: 25px 0 12px 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .links-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Core Button Styling */
+        .action-card {
+            display: flex;
+            align-items: center;
+            background: var(--button-bg);
+            border: 1px solid #E2E8F0;
+            padding: 16px 20px;
+            border-radius: 14px;
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .action-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--wurun-gold);
+            box-shadow: 0 10px 20px -5px rgba(21, 48, 91, 0.12);
+            background: #F8FAFC;
+        }
+
+        .icon-box {
+            font-size: 1.3rem;
+            width: 35px;
+            text-align: left;
+            color: var(--wurun-blue);
+        }
+
+        .card-label {
+            font-size: 1rem;
+            font-weight: 600;
+            flex-grow: 1;
+            text-align: left;
+            color: var(--wurun-navy);
+        }
+
+        .chevron {
+            font-size: 0.8rem;
+            color: #94A3B8;
+        }
+
+        /* SAML Instructional Notification Box */
+        .saml-alert-box {
+            background: #FFF7ED;
+            border: 1px solid #FED7AA;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-top: -6px;
+            margin-bottom: 10px;
+            text-align: left;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .saml-alert-box i {
+            color: var(--warning-amber);
+            font-size: 1.1rem;
+            margin-top: 2px;
+        }
+
+        .saml-instruction-text p {
+            font-size: 0.85rem;
+            color: #7C2D12;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .saml-highlight-badge {
+            display: inline-block;
+            background: #ED6A14; /* Orange branding color */
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            margin-top: 6px;
+            text-transform: uppercase;
+        }
+
+        /* PaperCut Multi-OS Setup Container */
+        .papercut-container {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+        .hotspot-blocker-banner {
+            background: #FEF2F2;
+            border: 1px solid #FCA5A5;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: left;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .hotspot-blocker-banner i {
+            color: #DC2626;
+            font-size: 1.2rem;
+        }
+
+        .hotspot-blocker-banner p {
+            font-size: 0.8rem;
+            color: #991B1B;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* Fluid layout wrapper to nicely accommodate 5 items */
+        .grid-os-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .os-mini-button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            padding: 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.15s ease;
+            flex: 1 1 calc(50% - 10px); /* Responsive 2-column layout base */
+            min-width: 140px;
+        }
+
+        .os-mini-button:hover {
+            border-color: var(--wurun-blue);
+            background: #F1F5F9;
+            transform: scale(1.02);
+        }
+
+        .os-mini-button i {
+            font-size: 1.1rem;
+            color: var(--wurun-blue);
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Custom signature footer line block */
+        .custom-signature {
+            border-top: 1px solid #E2E8F0;
+            margin-top: 25px;
+            padding-top: 15px;
+            font-style: normal;
+        }
+
+        footer {
+            margin-top: 35px;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-container">
+        <!-- Logo and Identity Frame -->
+        <div class="school-logo-frame">
+            <!-- PLACEHOLDER IMAGE URL: Swap this src with your final image path -->
+            <img src="logo.png" alt="Wurun Senior Campus Logo">
+        </div>
+        <h1>Wurun Senior Campus</h1>
+        <p class="tagline">BYOD Provisioning Hub & Resources</p>
+
+        <!-- CORE PORTALS SECTION -->
+        <div class="section-title">
+            <i class="fa-solid fa-star"></i> Core Platforms
+        </div>
+        <div class="links-stack">
+            <!-- Compass Core Endpoint -->
+            <a href="https://wurunseniorcampus-vic.compass.education/" target="_blank" class="action-card">
+                <i class="fa-solid fa-compass icon-box"></i>
+                <span class="card-label">Compass Portal</span>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+
+            <!-- Embedded Interception Card for Identity Redirection -->
+            <div class="saml-alert-box">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <div class="saml-instruction-text">
+                    <p><strong>Login Instruction:</strong> Do not use the local username/password boxes. Click on the orange button, then sign in with your @schools.vic.edu.au account.</p>
+                </div>
+            </div>
+
+            <!-- Student Unified Gmail Routing -->
+            <a href="https://mail.google.com" target="_blank" class="action-card">
+                <i class="fa-solid fa-envelope icon-box"></i>
+                <span class="card-label">Student Email (Gmail)</span>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+        </div>
+
+        <!-- GOOGLE INFRASTRUCTURE MATRIX -->
+        <div class="section-title">
+            <i class="fa-brands fa-google"></i> Google Workspace
+        </div>
+        <div class="links-stack">
+            <a href="https://drive.google.com" target="_blank" class="action-card">
+                <i class="fa-brands fa-google-drive icon-box"></i>
+                <span class="card-label">Google Drive & Workspace Cloud</span>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+
+            <a href="https://classroom.google.com" target="_blank" class="action-card">
+                <i class="fa-solid fa-chalkboard-user icon-box"></i>
+                <span class="card-label">Google Classroom</span>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+        </div>
+
+        <!-- PAPERCUT COMMAND MODULE -->
+        <div class="section-title">
+            <i class="fa-solid fa-print"></i> School Printing Configuration
+        </div>
+        <div class="papercut-container">
+            <!-- Network State Validation Warning Block -->
+            <div class="hotspot-blocker-banner">
+                <i class="fa-solid fa-wifi-slash"></i>
+                <p>STOP: You must be connected to the secure "eduSTAR" school Wi-Fi network. You cannot install or use printers while connected to a mobile phone hotspot.</p>
+            </div>
+
+            <!-- Full 5-Platform OS Grid Layout Selection -->
+            <div class="grid-os-layout">
+                <a href="http://10.124.128.145:9163/client-setup/dns/windows.html" target="_blank" class="os-mini-button">
+                    <i class="fa-brands fa-windows"></i> Windows Setup
+                </a>
+                <a href="http://10.124.128.145:9163/client-setup/dns/macos.html" target="_blank" class="os-mini-button">
+                    <i class="fa-brands fa-apple"></i> macOS Setup
+                </a>
+                <a href="http://10.124.128.145:9163/client-setup/dns/ios.html" target="_blank" class="os-mini-button">
+                    <i class="fa-solid fa-tablet-button"></i> iOS / iPad Setup
+                </a>
+                <a href="http://10.124.128.145:9163/client-setup/dns/android.html" target="_blank" class="os-mini-button">
+                    <i class="fa-brands fa-android"></i> Android Setup
+                </a>
+                <a href="http://10.124.128.145:9163/client-setup/dns/chrome.html" target="_blank" class="os-mini-button">
+                    <i class="fa-brands fa-chrome"></i> Chromebook Setup
+                </a>
+            </div>
+        </div>
+
+        <!-- SUPPORT ARCHITECTURE INTEGRATION -->
+        <div class="section-title">
+            <i class="fa-solid fa-headset"></i> Need Assistance?
+        </div>
+        <div class="links-stack">
+            <!-- Automated Mailto Ticket Pipeline Integration -->
+            <a href="mailto:ICT@wurunseniorcampus.vic.edu.au?subject=BYOD%20Support%20Request%20-%20Wurun%20Launchpad" class="action-card">
+                <i class="fa-solid fa-ticket icon-box"></i>
+                <span class="card-label">Create IT Helpdesk Ticket</span>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+        </div>
+
+        <!-- Footer Systems -->
+        <footer>
+            <p>&copy; 2026 Wurun Senior Campus. All rights reserved.</p>
+            <p class="custom-signature">Managed by <strong>Shiv Singh</strong> - ICT Manager Wurun Senior Campus</p>
+        </footer>
+    </div>
+
+</body>
+</html>
